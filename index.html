@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>#updatemyluv</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 30%, #e8eaf6 60%, #e0f2f1 100%);
+            background-attachment: fixed;
+            padding: 40px 20px 60px;
+            text-align: center;
+        }
+
+        .hero {
+            margin-bottom: 32px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #e91e8c, #9c27b0, #3f51b5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+
+        .hero p {
+            color: #888;
+            font-size: 15px;
+        }
+
+        .search-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .search-row input {
+            padding: 12px 18px;
+            width: 240px;
+            border-radius: 50px;
+            border: 2px solid #e0d7f5;
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            outline: none;
+            background: white;
+            transition: border-color 0.2s;
+        }
+
+        .search-row input:focus {
+            border-color: #9c27b0;
+        }
+
+        .search-row button {
+            padding: 12px 22px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #e91e8c, #9c27b0);
+            color: white;
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .search-row button:hover {
+            opacity: 0.9;
+        }
+
+        .search-row button:active {
+            transform: scale(0.97);
+        }
+
+        .card {
+            background: white;
+            margin: 12px auto;
+            border-radius: 20px;
+            max-width: 540px;
+            box-shadow: 0 4px 20px rgba(156, 39, 176, 0.10);
+            overflow: hidden;
+            border: 1.5px solid #f0e6ff;
+        }
+
+        .card-header {
+            padding: 18px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            transition: background 0.15s;
+        }
+
+        .card-header:hover {
+            background: #fdf6ff;
+        }
+
+        .header-left strong {
+            font-size: 16px;
+            font-weight: 600;
+            color: #3d1a6e;
+        }
+
+        .header-left .items-preview {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 3px;
+        }
+
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            margin-left: 12px;
+            flex-shrink: 0;
+        }
+
+        .chevron {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f3e5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s, background 0.2s;
+        }
+
+        .card.open .chevron {
+            transform: rotate(180deg);
+            background: #e91e8c;
+        }
+
+        .chevron svg {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: #9c27b0;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke 0.2s;
+        }
+
+        .card.open .chevron svg {
+            stroke: white;
+        }
+
+        .status {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .not {
+            background: #fff8e1;
+            color: #f57f17;
+            border: 1px solid #ffe082;
+        }
+
+        .ordered {
+            background: #e0f7fa;
+            color: #00695c;
+            border: 1px solid #80deea;
+        }
+
+        .shipping {
+            background: #e3f2fd;
+            color: #1565c0;
+            border: 1px solid #90caf9;
+        }
+
+        .transit {
+            background: #ede7f6;
+            color: #4527a0;
+            border: 1px solid #ce93d8;
+        }
+
+        .thailand {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+
+        .payment {
+            background: #fce4ec;
+            color: #880e4f;
+            border: 1px solid #f48fb1;
+        }
+
+        .delivered {
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #66bb6a;
+        }
+
+        .card-body {
+            display: none;
+            padding: 0 20px 20px;
+            border-top: 1.5px solid #f5f0ff;
+            text-align: left;
+        }
+
+        .card.open .card-body {
+            display: block;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #c084fc;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin: 16px 0 8px;
+        }
+
+        .item-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 4px;
+        }
+
+        .item-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #444;
+            padding: 6px 0;
+            border-bottom: 1px solid #faf5ff;
+        }
+
+        .item-list li:last-child {
+            border-bottom: none;
+        }
+
+        .item-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e91e8c, #9c27b0);
+            flex-shrink: 0;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin: 16px 0 4px;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 9px;
+            left: 9px;
+            right: 9px;
+            height: 3px;
+            background: #f0e6ff;
+            z-index: 0;
+        }
+
+        .tl-progress {
+            position: absolute;
+            top: 9px;
+            left: 9px;
+            height: 3px;
+            background: linear-gradient(90deg, #e91e8c, #9c27b0);
+            z-index: 1;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #e8d5f5;
+            margin: auto;
+            border: 3px solid white;
+        }
+
+        .active .circle {
+            background: linear-gradient(135deg, #e91e8c, #9c27b0);
+        }
+
+        .step span {
+            display: block;
+            font-size: 9px;
+            color: #bbb;
+            margin-top: 6px;
+            line-height: 1.3;
+        }
+
+        .active span {
+            color: #9c27b0;
+            font-weight: 600;
+        }
+
+        .pay-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            font-size: 14px;
+            border-bottom: 1px dashed #f0e6ff;
+        }
+
+        .pay-row:last-child {
+            border-bottom: none;
+        }
+
+        .pay-label {
+            color: #aaa;
+        }
+
+        .pay-value {
+            font-weight: 600;
+            color: #3d1a6e;
+        }
+
+        .pay-value.owed {
+            color: #e91e8c;
+        }
+
+        .track-box {
+            background: linear-gradient(135deg, #fdf6ff, #f3e5f5);
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-top: 14px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e0d0f5;
+        }
+
+        .track-box a {
+            color: #9c27b0;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .track-box a:hover {
+            text-decoration: underline;
+        }
+
+        #results p {
+            color: #999;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero">
+        <h1>#updatemyluv</h1>
+        <p>เช็คสถานะออเดอร์ของคุณ</p>
+    </div>
+
+    <div class="search-row">
+        <input id="username" placeholder="@username" onkeydown="if(event.key==='Enter') search()">
+        <button onclick="search()">ค้นหา</button>
+    </div>
+
+    <div id="results"></div>
+
+    <script>
+        const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSFnwvIiLbeSI900Q8Za1AnFCabfYY88cA6tt3NU_ry9ySAAABy3ytqY6tQtHrFLVI-9741JyazTfHj/pub?output=csv";
+
+        function parseCSV(text) {
+            const lines = text.trim().split("\n");
+            const headers = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
+            return lines.slice(1).map(line => {
+                const values = [];
+                let cur = "", inQuotes = false;
+                for (let i = 0; i < line.length; i++) {
+                    const ch = line[i];
+                    if (ch === '"') { inQuotes = !inQuotes; }
+                    else if (ch === "," && !inQuotes) { values.push(cur.trim()); cur = ""; }
+                    else { cur += ch; }
+                }
+                values.push(cur.trim());
+                let obj = {};
+                headers.forEach((h, i) => obj[h] = values[i] ? values[i].replace(/^"|"$/g, "") : "");
+                return obj;
+            });
+        }
+
+        function getStatusClass(status) {
+            if (status.includes("รอกด")) return "not";
+            if (status.includes("กดแล้ว")) return "ordered";
+            if (status.includes("ชิปปิ้ง")) return "shipping";
+            if (status.includes("กลับไทย")) return "transit";
+            if (status.includes("ถึงไทย")) return "thailand";
+            if (status.includes("รอชำระ")) return "payment";
+            if (status.includes("จัดส่งแล้ว")) return "delivered";
+            return "";
+        }
+
+        const steps = [
+            { key: "รอกด", label: "รอกด" },
+            { key: "กดแล้ว", label: "กดแล้ว" },
+            { key: "ถึงชิปปิ้ง", label: "ชิปปิ้ง" },
+            { key: "กำลังส่งกลับไทย", label: "ส่งกลับ" },
+            { key: "ถึงไทยแล้ว", label: "ถึงไทย" },
+            { key: "รอชำระรอบ 2", label: "ชำระรอบ 2" },
+            { key: "จัดส่งแล้ว", label: "จัดส่ง" }
+        ];
+
+        function generateTimeline(status) {
+            const idx = steps.findIndex(s => status.includes(s.key));
+            const total = steps.length - 1;
+            const pct = idx <= 0 ? 0 : (idx / total) * 100;
+            const progressWidth = idx < 0 ? "0px" : `calc(${pct}% * (100% - 18px) / 100 + 9px)`;
+            return `
+    <div class="timeline">
+      <div class="tl-progress" style="width: ${progressWidth};"></div>
+      ${steps.map((s, i) => `
+        <div class="step ${i <= idx ? "active" : ""}">
+          <div class="circle"></div>
+          <span>${s.label}</span>
+        </div>`).join("")}
+    </div>`;
+        }
+
+        function toggleCard(el) {
+            el.parentElement.classList.toggle("open");
+        }
+
+        async function search() {
+            const raw = document.getElementById("username").value.trim();
+            const input = raw.toLowerCase().replace(/^@/, "");
+            if (!input) return;
+
+            const container = document.getElementById("results");
+            container.innerHTML = "<p>กำลังโหลด...</p>";
+
+            try {
+                const res = await fetch(sheetURL);
+                const text = await res.text();
+                const data = parseCSV(text);
+
+                let orders = data.filter(o =>
+                    o.username && o.username.toLowerCase().replace(/^@/, "") === input &&
+                    o.closed && o.closed.toLowerCase() !== "closed"
+                );
+                orders.sort((a, b) => b.order_id.localeCompare(a.order_id));
+                container.innerHTML = "";
+
+                if (orders.length === 0) {
+                    container.innerHTML = "<p>ไม่พบออเดอร์ 😢</p>";
+                    return;
+                }
+
+                orders.forEach(o => {
+                    const itemsHtml = o.items.split("/").map(i =>
+                        `<li><span class="item-dot"></span>${i.trim()}</li>`
+                    ).join("");
+
+                    const amtLeft = o["amount left"] || "0";
+                    const isOwed = amtLeft && amtLeft !== "0" && amtLeft !== "0฿";
+
+                    const trackingHtml = o.tracking_number ? `
+        <div class="track-box">
+          <span><strong>เลขพัสดุ:</strong> ${o.tracking_number}</span>
+          ${o.tracking_link ? `<a href="${o.tracking_link}" target="_blank">ติดตาม →</a>` : ""}
+        </div>` : "";
+
+                    container.innerHTML += `
+        <div class="card">
+          <div class="card-header" onclick="toggleCard(this)">
+            <div class="header-left">
+              <strong>${o.shop}</strong>
+              <div class="items-preview">${o.items.split("/").map(i => i.trim()).join(", ")}</div>
+            </div>
+            <div class="header-right">
+              <span class="status ${getStatusClass(o.status)}">${o.status}</span>
+              <div class="chevron">
+                <svg viewBox="0 0 12 8"><polyline points="1,1 6,7 11,1"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="section-label">สินค้าที่สั่ง</div>
+            <ul class="item-list">${itemsHtml}</ul>
+            ${generateTimeline(o.status)}
+            <div class="section-label" style="margin-top:20px;">การชำระเงิน</div>
+            <div class="pay-row">
+              <span class="pay-label">จ่ายแล้ว</span>
+              <span class="pay-value">${o["amount paid"]} ฿</span>
+            </div>
+            <div class="pay-row">
+              <span class="pay-label">ค้างชำระ</span>
+              <span class="pay-value ${isOwed ? "owed" : ""}">${amtLeft} ฿</span>
+            </div>
+            ${trackingHtml}
+          </div>
+        </div>`;
+                });
+            } catch (e) {
+                container.innerHTML = "<p>เกิดข้อผิดพลาด กรุณาลองใหม่</p>";
+            }
+        }
+    </script>
+</body>
+
+</html>
